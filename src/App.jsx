@@ -1,27 +1,27 @@
-import { useState, useMemo, useRef, useEffect } from "react";
+import { useState, useMemo } from "react";
 
 const DATA = [
   {cat:"Fe",catName:"Sales de Hierro",cod:"Fe 001",nom:"Fosfato ferroso",form:"Fe₃(PO₄)₂",marca:"nn",cant:"1000 g",frasc:1},
-  {cat:"Fe",catName:"Sales de Hierro",cod:"Fe 003",nom:"Sulfato de hierro (III) y amonio hidr.",form:"NH₄Fe(SO₄)₂·12 H₂O",marca:"Anedra",cant:"200 g",frasc:3},
+  {cat:"Fe",catName:"Sales de Hierro",cod:"Fe 003",nom:"Sulfato de hierro (III) y amonio hidr.",form:"NH₄Fe(SO₄)₂·12H₂O",marca:"Anedra",cant:"200 g",frasc:3},
   {cat:"Fe",catName:"Sales de Hierro",cod:"Fe 004",nom:"Sulfato férrico",form:"Fe₂(SO₄)₃",marca:"nn",cant:"10 g",frasc:1},
   {cat:"Fe",catName:"Sales de Hierro",cod:"Fe 005",nom:"Sulfato ferroso",form:"FeSO₄",marca:"nn, Norte",cant:"200 g",frasc:2},
-  {cat:"Fe",catName:"Sales de Hierro",cod:"Fe 006",nom:"Sulfato ferroso heptahidrato",form:"FeSO₄·7 H₂O",marca:"Merck",cant:"500 g",frasc:1},
+  {cat:"Fe",catName:"Sales de Hierro",cod:"Fe 006",nom:"Sulfato ferroso heptahidrato",form:"FeSO₄·7H₂O",marca:"Merck",cant:"500 g",frasc:1},
   {cat:"Fe",catName:"Sales de Hierro",cod:"Fe 007",nom:"Sulfuro ferroso",form:"FeS",marca:"nn",cant:"500 g",frasc:1},
-  {cat:"Fe",catName:"Sales de Hierro",cod:"Fe 008",nom:"Hierro (III) cloruro 6 hidrato",form:"FeCl₃·6 H₂O",marca:"Biopack",cant:"100 g",frasc:1},
+  {cat:"Fe",catName:"Sales de Hierro",cod:"Fe 008",nom:"Hierro (III) cloruro 6 hidrato",form:"FeCl₃·6H₂O",marca:"Biopack",cant:"100 g",frasc:1},
   {cat:"Me",catName:"Metales",cod:"Me 001",nom:"Hierro en polvo",form:"Fe",marca:"nn",cant:"500 g",frasc:2},
   {cat:"Me",catName:"Metales",cod:"Me 002",nom:"Virutas de cobre",form:"Cu",marca:"nn",cant:"100 g",frasc:1},
   {cat:"Me",catName:"Metales",cod:"Me 003",nom:"Aluminio en polvo",form:"Al",marca:"nn",cant:"500 g",frasc:2},
   {cat:"Me",catName:"Metales",cod:"Me 004",nom:"Estaño en polvo",form:"",marca:"Socram",cant:"20 g",frasc:1},
   {cat:"Me",catName:"Metales",cod:"Me 005",nom:"Virutas de bronce",form:"",marca:"nn",cant:"100 g",frasc:1},
-  {cat:"Me",catName:"Metales",cod:"Me 006",nom:"Zinc (metálico)",form:"",marca:"NN",cant:"—",frasc:1},
+  {cat:"Me",catName:"Metales",cod:"Me 006",nom:"Zinc (metálico)",form:"",marca:"NN",cant:"",frasc:1},
   {cat:"Me",catName:"Metales",cod:"Me 007",nom:"Sodio metálico",form:"Na",marca:"Berna",cant:"500 g",frasc:1},
   {cat:"Ox",catName:"Óxidos e Hidróxidos",cod:"Ox 001",nom:"Cal sodada",form:"NaOH y Ca(OH)₂",marca:"nn",cant:"500 g",frasc:3},
   {cat:"Ox",catName:"Óxidos e Hidróxidos",cod:"Ox 002",nom:"Hidróxido de sodio",form:"NaOH",marca:"Ciccarelli, Biopack, nn",cant:"600 g/ 2000 mL 1N",frasc:4},
   {cat:"Ox",catName:"Óxidos e Hidróxidos",cod:"Ox 003",nom:"Hidróxido de potasio",form:"KOH",marca:"LBN, RP, nn, Timper",cant:"750 g",frasc:3},
-  {cat:"Ox",catName:"Óxidos e Hidróxidos",cod:"Ox 004",nom:"Cobre (II) óxido",form:"CuO",marca:"Biopack",cant:"100 g",frasc:1},
+  {cat:"Ox",catName:"Óxidos e Hidróxidos",cod:"Ox 004",nom:"Cobre (II) óxido ",form:"CuO",marca:"Biopack",cant:"100 g",frasc:1},
   {cat:"Ox",catName:"Óxidos e Hidróxidos",cod:"Ox 005",nom:"Óxido de magnesio",form:"MgO",marca:"Valfer",cant:"200 g",frasc:1},
   {cat:"Ox",catName:"Óxidos e Hidróxidos",cod:"Ox 006",nom:"Pirolusita",form:"",marca:"nn",cant:"500 g",frasc:1},
-  {cat:"Ox",catName:"Óxidos e Hidróxidos",cod:"Ox 007",nom:"Hidróxido de bario",form:"Ba(OH)₂·8 H₂O",marca:"Merck,nn",cant:"300 g",frasc:4},
+  {cat:"Ox",catName:"Óxidos e Hidróxidos",cod:"Ox 007",nom:"Hidróxido de bario",form:"Ba(OH)₂·8H₂O",marca:"Merck,nn",cant:"300 g",frasc:4},
   {cat:"Ox",catName:"Óxidos e Hidróxidos",cod:"Ox 008",nom:"Óxido de aluminio",form:"Al₂O₃",marca:"Merck",cant:"200 g",frasc:2},
   {cat:"Ox",catName:"Óxidos e Hidróxidos",cod:"Ox 009",nom:"Dimetilsulfóxido",form:"(CH₃)₂SO",marca:"Mallinckrodt",cant:"1000 mL",frasc:1},
   {cat:"Ox",catName:"Óxidos e Hidróxidos",cod:"Ox 010",nom:"Fósforo pentaóxido",form:"P₂O₅",marca:"Berna, Riedel",cant:"600 g",frasc:2},
@@ -29,7 +29,7 @@ const DATA = [
   {cat:"FN",catName:"Fenoles",cod:"FN 001",nom:"Hidroquinona",form:"",marca:"Berna, Merck",cant:"150 g",frasc:2},
   {cat:"FN",catName:"Fenoles",cod:"FN 002",nom:"p-benzoquinona",form:"",marca:"UCB",cant:"50 g",frasc:1},
   {cat:"FN",catName:"Fenoles",cod:"FN 003",nom:"Alfanaftol",form:"",marca:"nn",cant:"50 g",frasc:2},
-  {cat:"FN",catName:"Fenoles",cod:"FN 004",nom:"Bromofenol",form:"",marca:"Berna",cant:"1 g",frasc:1},
+  {cat:"FN",catName:"Fenoles",cod:"FN 004",nom:"Bromofenol ",form:"",marca:"Berna",cant:"1 g",frasc:1},
   {cat:"FN",catName:"Fenoles",cod:"FN 005",nom:"I-naftol",form:"",marca:"Mallinckrodt",cant:"50 g",frasc:1},
   {cat:"FN",catName:"Fenoles",cod:"FN 007",nom:"2-naftol",form:"",marca:"NN",cant:"200 g",frasc:1},
   {cat:"FN",catName:"Fenoles",cod:"FN 008",nom:"b-naftol",form:"",marca:"NN",cant:"10 g",frasc:1},
@@ -42,8 +42,8 @@ const DATA = [
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 006",nom:"Borato de sodio",form:"",marca:"Timper",cant:"200 g",frasc:1},
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 007",nom:"Bromuro de sodio",form:"NaBr",marca:"nn",cant:"100 g",frasc:1},
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 009",nom:"Carbonato de sodio",form:"Na₂CO₃",marca:"nn, PF",cant:"500 g",frasc:4},
-  {cat:"Na",catName:"Sales de Sodio",cod:"Na 010",nom:"Citrato de sodio",form:"C₆H₅O₇Na₃",marca:"LBN, nn",cant:"500 g",frasc:2},
-  {cat:"Na",catName:"Sales de Sodio",cod:"Na 011",nom:"Citrato de sodio hidr.",form:"C₆H₅O₇Na₃·2 H₂O",marca:"Ciccarelli, nn",cant:"1000 g",frasc:2},
+  {cat:"Na",catName:"Sales de Sodio",cod:"Na 010",nom:"Citrato de sodio ",form:"C₆H₅O₇Na₃",marca:"LBN, nn",cant:"500 g",frasc:2},
+  {cat:"Na",catName:"Sales de Sodio",cod:"Na 011",nom:"Citrato de sodio hidr.",form:"C₆H₅O₇Na₃·2H₂O",marca:"Ciccarelli, nn",cant:"1000 g",frasc:2},
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 012",nom:"Cloruro de sodio",form:"NaCl",marca:"nn, Cicarelli, Biopack",cant:"1250 g",frasc:6},
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 013",nom:"Formiato de sodio",form:"NaCHO₂",marca:"Mallinckrodt",cant:"100 g",frasc:1},
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 014",nom:"Fosfato de sodio",form:"",marca:"nn, Anedra",cant:"750 g",frasc:1},
@@ -53,19 +53,20 @@ const DATA = [
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 019",nom:"Hiposulfito de sodio",form:"Na₂S₂O₃",marca:"Rhodia",cant:"400 g",frasc:1},
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 020",nom:"Nitrato de sodio",form:"NaNO₃",marca:"Biopack, nn",cant:"1250 g",frasc:3},
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 021",nom:"Nitrito de sodio",form:"NaNO₂",marca:"Anedra, Plastgom, Stanton, Timper, Stanton",cant:"500 g",frasc:6},
-  {cat:"Na",catName:"Sales de Sodio",cod:"Na 022",nom:"Nitroprusiato de sodio",form:"Fe(CN)₅(NO)Na₂·2 H₂O",marca:"Merck, nn",cant:"100 g",frasc:2},
+  {cat:"Na",catName:"Sales de Sodio",cod:"Na 022",nom:"Nitroprusiato de sodio",form:"Fe(CN)₅(NO)Na₂·2H₂O",marca:"Merck, nn",cant:"100 g",frasc:2},
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 023",nom:"Oxalato de sodio",form:"Na₂C₂O₄",marca:"Plastgom",cant:"100 g",frasc:1},
-  {cat:"Na",catName:"Sales de Sodio",cod:"Na 024",nom:"Perborato de sodio",form:"NaBO₃",marca:"nn",cant:"200 g",frasc:1},
+  {cat:"Na",catName:"Sales de Sodio",cod:"Na 024",nom:"Perborato de sodio ",form:"NaBO₃",marca:"nn",cant:"200 g",frasc:1},
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 025",nom:"Persulfato de sodio",form:"Na₂S₂O₈",marca:"RP, Bronfield",cant:"500 g",frasc:2},
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 026",nom:"Propionato de sodio",form:"CH₃CH₂COONa",marca:"Anedra",cant:"200 g",frasc:1},
+  {cat:"Na",catName:"Sales de Sodio",cod:"Na 027",nom:"Sodio metálico",form:"Na",marca:"Berna",cant:"500 g",frasc:1},
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 028",nom:"Sulfato de sodio",form:"Na₂SO₄",marca:"LBN, nn",cant:"1000 g",frasc:4},
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 029",nom:"Sulfato de sodio anhidro",form:"Na₂SO₄",marca:"Berna, Anedra, Rhodia",cant:"1000 g",frasc:3},
-  {cat:"Na",catName:"Sales de Sodio",cod:"Na 030",nom:"Tartrato de sodio y potasio",form:"NaKC₄H₄O₆.4H₂O",marca:"Biopack, LBN, nn",cant:"500 g",frasc:4},
-  {cat:"Na",catName:"Sales de Sodio",cod:"Na 031",nom:"Tiosulfato de sodio",form:"Na₂S₂O₃·5 H₂O",marca:"Mallinckrodt, Timper",cant:"400 g",frasc:3},
+  {cat:"Na",catName:"Sales de Sodio",cod:"Na 030",nom:"Tartrato de sodio y potasio",form:"NaKC₄H₄O₆·4H₂O",marca:"Biopack, LBN, nn",cant:"500 g",frasc:4},
+  {cat:"Na",catName:"Sales de Sodio",cod:"Na 031",nom:"Tiosulfato de sodio",form:"Na₂S₂O₃·5H₂O ",marca:"Mallinckrodt, Timper",cant:"400 g",frasc:3},
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 032",nom:"Yodato de sodio",form:"NaIO₃",marca:"Berna, Anedra",cant:"100 g",frasc:2},
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 033",nom:"Yoduro de sodio",form:"NaI",marca:"Mallinckrodt",cant:"100 g",frasc:2},
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 035",nom:"Sodio metaperiodato",form:"INaO₄",marca:"Anedra",cant:"100 g",frasc:1},
-  {cat:"Na",catName:"Sales de Sodio",cod:"Na 036",nom:"Tetraboricato de sodio",form:"Na₂B₄O₇·10H₂O",marca:"nn",cant:"300 g",frasc:2},
+  {cat:"Na",catName:"Sales de Sodio",cod:"Na 036",nom:"Tetraboricato de sodio",form:"Na₂B₄O₇·₁0H₂O",marca:"nn",cant:"300 g",frasc:2},
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 037",nom:"Caseinato de sodio",form:"",marca:"Stantor",cant:"300 g",frasc:2},
   {cat:"Na",catName:"Sales de Sodio",cod:"Na 038",nom:"Sodio fosfato dibásico dihidratado",form:"",marca:"",cant:"100 g",frasc:1},
   {cat:"K",catName:"Sales de Potasio",cod:"K 001",nom:"Bifosfato de potasio",form:"KH₂PO₄",marca:"nn",cant:"100 g",frasc:1},
@@ -78,39 +79,39 @@ const DATA = [
   {cat:"K",catName:"Sales de Potasio",cod:"K 008",nom:"Dicromato de potasio",form:"K₂Cr₂O₇",marca:"LBN, Timper, Berna",cant:"150 g",frasc:3},
   {cat:"K",catName:"Sales de Potasio",cod:"K 009",nom:"Ferricianuro de potasio",form:"K₃Fe(CN)₆",marca:"Mallinckrodt",cant:"150 g",frasc:2},
   {cat:"K",catName:"Sales de Potasio",cod:"K 010",nom:"Ferrocianuro de potasio",form:"K₄Fe(CN)₆",marca:"Mallinckrodt, IQB, Socram, Stanton",cant:"500 g",frasc:3},
-  {cat:"K",catName:"Sales de Potasio",cod:"K 011",nom:"Ferrocianuro de potasio hidr",form:"K₄Fe(CN)₆·3 H₂O",marca:"Anedra",cant:"200 g",frasc:2},
+  {cat:"K",catName:"Sales de Potasio",cod:"K 011",nom:"Ferrocianuro de potasio hidr",form:"K₄Fe(CN)₆·3H₂O",marca:"Anedra",cant:"200 g",frasc:2},
   {cat:"K",catName:"Sales de Potasio",cod:"K 012",nom:"Fosfato monobásico de potasio",form:"KH₂PO₄",marca:"Anedra",cant:"250 g",frasc:1},
   {cat:"K",catName:"Sales de Potasio",cod:"K 014",nom:"Nitrato de potasio",form:"KNO₃",marca:"nn",cant:"1000 g",frasc:2},
   {cat:"K",catName:"Sales de Potasio",cod:"K 015",nom:"Oxalato de potasio",form:"(COOK)₂·H₂O",marca:"Anedra",cant:"250 g",frasc:1},
   {cat:"K",catName:"Sales de Potasio",cod:"K 016",nom:"Periodato de potasio",form:"KIO₄",marca:"RP",cant:"20 g",frasc:2},
   {cat:"K",catName:"Sales de Potasio",cod:"K 017",nom:"Permanganato de potasio",form:"KMnO₄",marca:"nn",cant:"500 g",frasc:2},
-  {cat:"K",catName:"Sales de Potasio",cod:"K 018",nom:"Sulfito de potasio",form:"K₂SO₃",marca:"Berna",cant:"100 g",frasc:1},
+  {cat:"K",catName:"Sales de Potasio",cod:"K 018",nom:"Sulfito de potasio ",form:"K₂SO₃",marca:"Berna",cant:"100 g",frasc:1},
   {cat:"K",catName:"Sales de Potasio",cod:"K 019",nom:"Tiocanato de potasio",form:"KSCN",marca:"Berna",cant:"30 g",frasc:1},
   {cat:"K",catName:"Sales de Potasio",cod:"K 020",nom:"Yoduro de potasio",form:"KI",marca:"nn, Mercurio/Timper",cant:"750 g",frasc:2},
   {cat:"K",catName:"Sales de Potasio",cod:"K 020",nom:"Potasio yoduro",form:"",marca:"Purest",cant:"100 g",frasc:1},
   {cat:"K",catName:"Sales de Potasio",cod:"K 021",nom:"Bisulfato de potasio",form:"",marca:"nn",cant:"100 g",frasc:2},
   {cat:"Cu",catName:"Sales de Cobre",cod:"Cu 001",nom:"Acetato de cobre",form:"",marca:"Brank, Anedra",cant:"100 g",frasc:2},
-  {cat:"Cu",catName:"Sales de Cobre",cod:"Cu 002",nom:"Cloruro cúprico dihidrato",form:"CuCl₂·2 H₂O",marca:"Mallinckrodt",cant:"300 g",frasc:1},
+  {cat:"Cu",catName:"Sales de Cobre",cod:"Cu 002",nom:"Cloruro cúprico dihidrato",form:"CuCl₂·2H₂O",marca:"Mallinckrodt",cant:"300 g",frasc:1},
   {cat:"Cu",catName:"Sales de Cobre",cod:"Cu 003",nom:"Cloruro de cobre",form:"",marca:"Bronfield",cant:"100 g",frasc:1},
   {cat:"Cu",catName:"Sales de Cobre",cod:"Cu 004",nom:"Sulfato de cobre",form:"",marca:"Plastgom, Cicarelli, Berna",cant:"600 g",frasc:9},
   {cat:"Cu",catName:"Sales de Cobre",cod:"Cu 005",nom:"Sulfato de cobre pentahidrato",form:"",marca:"nn",cant:"50 g",frasc:2},
-  {cat:"Mg",catName:"Sales de Magnesio",cod:"Mg 001",nom:"Acetato de magnesio hidr.",form:"C₄H₆MgO₄·4 H₂O",marca:"Riedel, Anedra",cant:"300 g",frasc:2},
+  {cat:"Mg",catName:"Sales de Magnesio",cod:"Mg 001",nom:"Acetato de magnesio hidr.",form:"C₄H₆MgO₄·4H₂O",marca:"Riedel, Anedra",cant:"300 g",frasc:2},
   {cat:"Mg",catName:"Sales de Magnesio",cod:"Mg 003",nom:"Silicato de magnesio",form:"",marca:"nn",cant:"200 g",frasc:1},
   {cat:"Mg",catName:"Sales de Magnesio",cod:"Mg 004",nom:"Sulfato de magnesio",form:"MgSO₄",marca:"Berna, Plastgom, Timper",cant:"500 g",frasc:3},
-  {cat:"Mg",catName:"Sales de Magnesio",cod:"Mg 005",nom:"Sulfato de magnesio heptahidr.",form:"MgSO₄·7 H₂O",marca:"Merk",cant:"100 g",frasc:1},
+  {cat:"Mg",catName:"Sales de Magnesio",cod:"Mg 005",nom:"Sulfato de magnesio heptahidr.",form:"MgSO₄·7H₂O",marca:"Merk",cant:"100 g",frasc:1},
   {cat:"Mg",catName:"Sales de Magnesio",cod:"Mg 006",nom:"Citrato de magnesio",form:"C₆H₆MgO₇",marca:"Stanton",cant:"100 g",frasc:1},
   {cat:"I",catName:"Yodo",cod:"I 001",nom:"Ácido periódico",form:"H₅IO₆",marca:"Merck",cant:"100 g",frasc:2},
   {cat:"I",catName:"Yodo",cod:"I 002",nom:"Monocloruro de yodo",form:"ICl",marca:"Anedra",cant:"1000 mL",frasc:1},
   {cat:"I",catName:"Yodo",cod:"I 003",nom:"Yodo sublimado sólido",form:"I₂",marca:"nn, Cicarelli",cant:"150 g",frasc:5},
   {cat:"I",catName:"Yodo",cod:"I 004",nom:"Yodoformo cristal",form:"",marca:"nn",cant:"100 g",frasc:1},
-  {cat:"Mn",catName:"Sales de Manganeso",cod:"Mn 001",nom:"Cloruro de manganeso",form:"MnCl₂·4 H₂O",marca:"Ciccarelli",cant:"100 g",frasc:1},
+  {cat:"Mn",catName:"Sales de Manganeso",cod:"Mn 001",nom:"Cloruro de manganeso",form:"MnCl₂·4H₂O",marca:"Ciccarelli",cant:"100 g",frasc:1},
   {cat:"Ba",catName:"Sales de Bario",cod:"Ba 001",nom:"Carbonato de bario",form:"BaCO₃",marca:"nn",cant:"500 g",frasc:1},
   {cat:"Ba",catName:"Sales de Bario",cod:"Ba 002",nom:"Cloruro de bario",form:"BaCl₂",marca:"nn",cant:"100 g",frasc:1},
   {cat:"Ba",catName:"Sales de Bario",cod:"Ba 003",nom:"Nitrato de bario",form:"Ba(NO₃)₂",marca:"Berna",cant:"50 g",frasc:1},
   {cat:"Ba",catName:"Sales de Bario",cod:"Ba 004",nom:"Sulfato de bario",form:"BaSO₄",marca:"Anedra",cant:"500 g",frasc:1},
   {cat:"Al",catName:"Sales de Aluminio",cod:"Al 002",nom:"Nitrato de aluminio",form:"",marca:"nn",cant:"1000 g",frasc:2},
   {cat:"Al",catName:"Sales de Aluminio",cod:"Al 004",nom:"Sulfato de aluminio",form:"Al₂(SO₄)₃",marca:"Berna",cant:"50 g",frasc:1},
-  {cat:"Al",catName:"Sales de Aluminio",cod:"Al 005",nom:"Sulfato de aluminio octadecahidr.",form:"Al₂(SO₄)₃·18 H₂O",marca:"Anedra",cant:"250 g",frasc:1},
+  {cat:"Al",catName:"Sales de Aluminio",cod:"Al 005",nom:"Sulfato de aluminio octadecahidr.",form:"Al₂(SO₄)₃·18H₂O",marca:"Anedra",cant:"250 g",frasc:1},
   {cat:"M",catName:"Compuestos de Amonio",cod:"M 001",nom:"Acetato de amonio",form:"",marca:"nn",cant:"200 g",frasc:1},
   {cat:"M",catName:"Compuestos de Amonio",cod:"M 002",nom:"Bromuro de amonio",form:"NH₄Br",marca:"Atanor, Anedra",cant:"1000 g",frasc:3},
   {cat:"M",catName:"Compuestos de Amonio",cod:"M 003",nom:"Citrato de amonio",form:"(NH₄)₂HC₆H₅O₇",marca:"Mallinckrodt",cant:"100 g",frasc:1},
@@ -118,7 +119,7 @@ const DATA = [
   {cat:"M",catName:"Compuestos de Amonio",cod:"M 005",nom:"Fosfato ácido de amonio",form:"(NH₄)₂HPO₄",marca:"Berna",cant:"300 g",frasc:2},
   {cat:"M",catName:"Compuestos de Amonio",cod:"M 006",nom:"Fosfato de amonio",form:"",marca:"nn, Mallinckrodt",cant:"100 g",frasc:2},
   {cat:"M",catName:"Compuestos de Amonio",cod:"M 007",nom:"Fosfato monobásico de amonio",form:"(NH₄)H₂PO₄",marca:"nn",cant:"500 g",frasc:1},
-  {cat:"M",catName:"Compuestos de Amonio",cod:"M 008",nom:"Molibdato de amonio",form:"(NH₄)₆Mo₇O₂₄·4 H₂O",marca:"Merck",cant:"100 g",frasc:1},
+  {cat:"M",catName:"Compuestos de Amonio",cod:"M 008",nom:"Molibdato de amonio",form:"(NH₄)₆Mo₇O₂4·4H₂O",marca:"Merck",cant:"100 g",frasc:1},
   {cat:"M",catName:"Compuestos de Amonio",cod:"M 009",nom:"Nitrato de amonio",form:"NH₄NO₃",marca:"Mallinckrodt",cant:"500 g",frasc:1},
   {cat:"M",catName:"Compuestos de Amonio",cod:"M 010",nom:"Oxalato de amonio",form:"",marca:"nn(x2), RP",cant:"(300;300) g",frasc:4},
   {cat:"M",catName:"Compuestos de Amonio",cod:"M 011",nom:"Sulfato de amonio",form:"(NH₄)₂SO₄",marca:"Anedra, RP, nn, Cicarelli",cant:"1250 g",frasc:6},
@@ -128,9 +129,9 @@ const DATA = [
   {cat:"M",catName:"Compuestos de Amonio",cod:"M 015",nom:"Hidróxido de amonio",form:"NH₄OH",marca:"nn",cant:"1000 mL",frasc:2},
   {cat:"Ca",catName:"Sales de Calcio",cod:"Ca 001",nom:"Carbonato de calcio",form:"CaCO₃",marca:"nn",cant:"1000 g",frasc:2},
   {cat:"Ca",catName:"Sales de Calcio",cod:"Ca 002",nom:"Fosfato tricálcico",form:"",marca:"nn",cant:"1000 g",frasc:3},
-  {cat:"Ca",catName:"Sales de Calcio",cod:"Ca 003",nom:"Sulfato de calcio",form:"CaSO₄·2 H₂O",marca:"Mallinckrodt",cant:"400 g",frasc:1},
-  {cat:"Ca",catName:"Sales de Calcio",cod:"Ca 004",nom:"Calcio cloruro 2 hidrato",form:"CaCl₂·2 H₂O",marca:"Biopack",cant:"100 g",frasc:1},
-  {cat:"OS",catName:"Otras Sales",cod:"OS 001",nom:"Acetato de cadmio dihidr.",form:"Cd(C₂H₃O₂)₂·2 H₂O",marca:"Merck",cant:"100 g",frasc:1},
+  {cat:"Ca",catName:"Sales de Calcio",cod:"Ca 003",nom:"Sulfato de calcio",form:"CaSO₄·2H₂O",marca:"Mallinckrodt",cant:"400 g",frasc:1},
+  {cat:"Ca",catName:"Sales de Calcio",cod:"Ca 004",nom:"Calcio cloruro 2 hidrato",form:"CaCl₂·2H₂O",marca:"Biopack",cant:"100 g",frasc:1},
+  {cat:"OS",catName:"Otras Sales",cod:"OS 001",nom:"Acetato de cadmio dihidr.",form:"Cd(C₂H₃O₂)₂·2H₂O",marca:"Merck",cant:"100 g",frasc:1},
   {cat:"OS",catName:"Otras Sales",cod:"OS 002",nom:"Bismuto oxalato",form:"",marca:"nn",cant:"100 g",frasc:1},
   {cat:"OS",catName:"Otras Sales",cod:"OS 003",nom:"Metilo salicilato",form:"",marca:"Berna",cant:"100 mL",frasc:1},
   {cat:"OS",catName:"Otras Sales",cod:"OS 004",nom:"Sulfato de litio hidr.",form:"Li₂SO₄·H₂O",marca:"Mallinckrodt",cant:"100 g",frasc:1},
@@ -143,17 +144,16 @@ const DATA = [
   {cat:"X",catName:"Otros",cod:"X 028",nom:"Reactivo de Wjs",form:"",marca:"Tetraedrón",cant:"1000 mL",frasc:1},
   {cat:"X",catName:"Otros",cod:"X 029",nom:"Resorcina (Resorcinol)",form:"",marca:"Parafarm",cant:"100 g",frasc:1},
   {cat:"X",catName:"Otros",cod:"X 032",nom:"Sílica gel",form:"60-200 mesh",marca:"Fisher",cant:"453 g",frasc:2},
-  {cat:"X",catName:"Otros",cod:"X 033",nom:"Carbón activado (polvo)",form:"",marca:"NN",cant:"—",frasc:1},
+  {cat:"X",catName:"Otros",cod:"X 033",nom:"Carbón activado (polvo)",form:"",marca:"NN",cant:"",frasc:1},
   {cat:"X",catName:"Otros",cod:"X 035",nom:"Fenilhidracina Clorhidrato",form:"C₆H₅NHNH₃Cl",marca:"Anedra, Analak",cant:"25 g",frasc:2},
-  {cat:"X",catName:"Otros",cod:"X 036",nom:"Guacayol",form:"",marca:"Berna",cant:"250 g",frasc:1},
+  {cat:"X",catName:"Otros",cod:"X 036",nom:"Guacayol",form:"",marca:"Berna ",cant:"250 g ",frasc:1},
   {cat:"X",catName:"Otros",cod:"X 037",nom:"1,4 dioxano",form:"(CH₂)₄O₂",marca:"Malinckrodt",cant:"200 mL",frasc:1},
   {cat:"A",catName:"Aldehídos",cod:"A 001",nom:"4-dimetilaminobenzaldehido",form:"(CH₃)₂NC₆H₄CHO",marca:"Fluka, nn",cant:"320 g",frasc:2},
   {cat:"A",catName:"Aldehídos",cod:"A 002",nom:"Benzaldehido",form:"C₆H₅CHO",marca:"Merck, BDH",cant:"1000 mL",frasc:3},
   {cat:"A",catName:"Aldehídos",cod:"A 003",nom:"Formaldehido",form:"",marca:"Berna, Purest",cant:"2000 mL",frasc:2},
-  {cat:"A",catName:"Aldehídos",cod:"A 004",nom:"Propionaldehido",form:"CH₃CH₂CHO",marca:"Fluka",cant:"800 mL",frasc:1},
+  {cat:"A",catName:"Aldehídos",cod:"A 004",nom:"Propionaldehido",form:"CH₃CH₂CHO",marca:"Fluka",cant:"800 mL ",frasc:1},
   {cat:"A",catName:"Aldehídos",cod:"A 006",nom:"Vainillina",form:"",marca:"nn",cant:"120 g",frasc:3},
   {cat:"A",catName:"Aldehídos",cod:"A 007",nom:"Paraformaldehido polvo",form:"",marca:"Purest",cant:"50 g",frasc:1},
-  {cat:"C",catName:"Cetonas",cod:"C 001",nom:"Acetona",form:"(CH₃)₂CO",marca:"Sintorgan, nn",cant:"1200 mL",frasc:1},
   {cat:"C",catName:"Cetonas",cod:"C 002",nom:"Benzofenona",form:"",marca:"Fluka",cant:"80 g",frasc:1},
   {cat:"C",catName:"Cetonas",cod:"C 003",nom:"Ciclopentanona",form:"",marca:"Sigma, LBN",cant:"250 mL",frasc:3},
   {cat:"C",catName:"Cetonas",cod:"C 004",nom:"Dibenzal-acetona",form:"",marca:"nn",cant:"50 g",frasc:1},
@@ -161,13 +161,13 @@ const DATA = [
   {cat:"C",catName:"Cetonas",cod:"C 006",nom:"Metil-etil-cetona",form:"CH₃COCH₂CH₃",marca:"Mallinckrodt",cant:"200 mL",frasc:1},
   {cat:"C",catName:"Cetonas",cod:"C 007",nom:"Metil-isobutil-cetona",form:"CH₃COCH₂CH(CH₃)₂",marca:"Sintorgan",cant:"600 mL",frasc:1},
   {cat:"C",catName:"Cetonas",cod:"C 008",nom:"Acetil acetona",form:"CH₃COCH₂COCH₃",marca:"Anedra",cant:"100 mL",frasc:1},
-  {cat:"Ac",catName:"Acetatos Líquidos",cod:"Ac 001",nom:"Acetato de amilo",form:"CH₃COOC₅H₁₁",marca:"Berna, Dorwil",cant:"2000 mL",frasc:2},
+  {cat:"Ac",catName:"Acetatos Líquidos",cod:"Ac 001",nom:"Acetato de amilo",form:"CH₃COOC₅H₁1",marca:"Berna, Dorwil",cant:"2000 mL",frasc:2},
   {cat:"Ac",catName:"Acetatos Líquidos",cod:"Ac 002",nom:"Acetato de butilo",form:"CH₃COOCH₂CH₂CH₂CH₃",marca:"Berna, Douglas",cant:"1800 mL",frasc:2},
   {cat:"Ac",catName:"Acetatos Líquidos",cod:"Ac 003",nom:"Acetato de etilo",form:"CH₃COOC₂H₅",marca:"Berna, nn",cant:"1800 mL",frasc:3},
   {cat:"Ac",catName:"Acetatos Líquidos",cod:"Ac 004",nom:"Acetato de metilo",form:"",marca:"Berna",cant:"300 mL",frasc:1},
-  {cat:"Ac",catName:"Acetatos Líquidos",cod:"Ac 005",nom:"Acetato de anilina",form:"C₈H₁₁NO₂",marca:"Stanton",cant:"100 g",frasc:1},
+  {cat:"Ac",catName:"Acetatos Líquidos",cod:"Ac 005",nom:"Acetato de anilina",form:"C₈H₁1NO₂",marca:"Stanton",cant:"100 g",frasc:1},
   {cat:"OH",catName:"Alcoholes",cod:"OH 001",nom:"1-butanol",form:"CH₃(CH₂)₃OH",marca:"Merck",cant:"100 mL",frasc:1},
-  {cat:"OH",catName:"Alcoholes",cod:"OH 002",nom:"Glicerina",form:"CH₂OHCHOHCH₂OH",marca:"Berna, Anedra, no,",cant:"1000 mL",frasc:2},
+  {cat:"OH",catName:"Alcoholes",cod:"OH 002",nom:"Glicerina",form:"CH₂OHCHOHCH₂OH",marca:"Berna, Anedra, no, ",cant:"1000 mL",frasc:2},
   {cat:"OH",catName:"Alcoholes",cod:"OH 003",nom:"Alcohol boricado",form:"",marca:"Droguería Norte",cant:"100 mL",frasc:1},
   {cat:"OH",catName:"Alcoholes",cod:"OH 004",nom:"Alcohol etílico",form:"",marca:"Biopack, Porta",cant:"1000 mL",frasc:1},
   {cat:"OH",catName:"Alcoholes",cod:"OH 005",nom:"Alcohol isobutílico",form:"",marca:"Biopack, Solanbi, Purest",cant:"1750 mL",frasc:4},
@@ -183,7 +183,7 @@ const DATA = [
   {cat:"OH",catName:"Alcoholes",cod:"OH 016",nom:"Alcohol amílico",form:"",marca:"Crelarux, Berna, Ceblaco",cant:"(500; 1000;500) mL",frasc:4},
   {cat:"OH",catName:"Alcoholes",cod:"OH 017",nom:"Alcohol isopropilico",form:"",marca:"NN, Salambi, Berna, Purest",cant:"(500;800;100;500) mL",frasc:4},
   {cat:"OH",catName:"Alcoholes",cod:"OH 018",nom:"Alcohol bencilico",form:"",marca:"Anedra, Raudo, Berna, Parafarm, M&B",cant:"2500 mL",frasc:6},
-  {cat:"OH",catName:"Alcoholes",cod:"OH 019",nom:"Alcohol isoamilico",form:"",marca:"Salambi, Berna, Sigma",cant:"(1000;1000;500) mL",frasc:4},
+  {cat:"OH",catName:"Alcoholes",cod:"OH 019",nom:"Alcohol isoamilico",form:"",marca:"Salambi, Berna, Sigma",cant:"(1000;1000;500) mL ",frasc:4},
   {cat:"OH",catName:"Alcoholes",cod:"OH 020",nom:"N-propanol",form:"",marca:"Merck",cant:"2000 mL",frasc:2},
   {cat:"OH",catName:"Alcoholes",cod:"OH 021",nom:"2-pentanol",form:"",marca:"NN",cant:"100 mL",frasc:1},
   {cat:"OH",catName:"Alcoholes",cod:"OH 022",nom:"Alcohol terc-amilico",form:"",marca:"NN",cant:"100 mL",frasc:1},
@@ -196,18 +196,17 @@ const DATA = [
   {cat:"AA",catName:"Ácidos Líquidos",cod:"AA 005",nom:"Ácido tricloroacético",form:"CCl₃COOH",marca:"Mallinckrodt, Berna",cant:"300 mL",frasc:2},
   {cat:"AA",catName:"Ácidos Líquidos",cod:"AA 006",nom:"Ácido Clorhídrico",form:"HCl",marca:"nn",cant:"500 mL",frasc:2},
   {cat:"AA",catName:"Ácidos Líquidos",cod:"AA 007",nom:"Ácido Fosfórico",form:"H₃PO₄",marca:"Bernalgel Argentina",cant:"1000 mL",frasc:1},
-  {cat:"AA",catName:"Ácidos Líquidos",cod:"AA 008",nom:"Ácido nítrico",form:"HNO₃",marca:"nn",cant:"100 mL",frasc:2},
   {cat:"AA",catName:"Ácidos Líquidos",cod:"AA 009",nom:"Ácido sulfúrico",form:"H₂SO₄",marca:"Biopack, nn",cant:"1000 mL",frasc:2},
   {cat:"AA",catName:"Ácidos Líquidos",cod:"AA 010",nom:"Ácido clorhídrico 10% V/V",form:"HCl",marca:"Biopack",cant:"2000 mL",frasc:2},
   {cat:"AA",catName:"Ácidos Líquidos",cod:"AA 011",nom:"Ácido clorhídrico 36,5 - 38 %",form:"HCl",marca:"Cicarelli",cant:"500 mL",frasc:1},
-  {cat:"AS",catName:"Ácidos Sólidos",cod:"AS 001",nom:"Ácido adípico",form:"C₆H₁₀O₄",marca:"Anedra",cant:"1000 g",frasc:1},
+  {cat:"AS",catName:"Ácidos Sólidos",cod:"AS 001",nom:"Ácido adípico",form:"C₆H₁0O₄",marca:"Anedra",cant:"1000 g",frasc:1},
   {cat:"AS",catName:"Ácidos Sólidos",cod:"AS 002",nom:"Ácido aminoacético",form:"H₂NCH₂COOH",marca:"Thomas, Mallinckrodt",cant:"125 g",frasc:2},
   {cat:"AS",catName:"Ácidos Sólidos",cod:"AS 003",nom:"Ácido antranílico",form:"NH₂C₆H₄COOH",marca:"Fluka",cant:"100 g",frasc:1},
   {cat:"AS",catName:"Ácidos Sólidos",cod:"AS 004",nom:"Ácido benzoico",form:"C₆H₅COOH",marca:"Biopack, RP, Palcor, nn",cant:"1400 g",frasc:7},
   {cat:"AS",catName:"Ácidos Sólidos",cod:"AS 005",nom:"Ácido cromotrópico",form:"(HO)₂C₁₀H₄(SO₃H)₂",marca:"Riedel",cant:"50 g",frasc:2},
   {cat:"AS",catName:"Ácidos Sólidos",cod:"AS 006",nom:"Ácido dinitro-3,5-benzoico",form:"(NO₂)₂C₆H₃COOH",marca:"Fluka",cant:"100 g",frasc:1},
-  {cat:"AS",catName:"Ácidos Sólidos",cod:"AS 007",nom:"Ácido esteárico",form:"C₁₈H₃₆O₂",marca:"Purest",cant:"500 g",frasc:2},
-  {cat:"AS",catName:"Ácidos Sólidos",cod:"AS 008",nom:"Ácido etilendiaminotetraacético",form:"(CH₂N(CH₂COOH)CH₂COONa)₂·2 H₂O",marca:"Berna, nn",cant:"220 g",frasc:3},
+  {cat:"AS",catName:"Ácidos Sólidos",cod:"AS 007",nom:"Ácido esteárico",form:"C₁8H₃6O₂",marca:"Purest",cant:"500 g",frasc:2},
+  {cat:"AS",catName:"Ácidos Sólidos",cod:"AS 008",nom:"Ácido etilendiaminotetraacético",form:"(CH₂N(CH₂COOH)CH₂COONa)₂·2H₂O",marca:"Berna, nn",cant:"220 g",frasc:3},
   {cat:"AS",catName:"Ácidos Sólidos",cod:"AS 009",nom:"Ácido ftálico",form:"(COOH)₂C₆H₄",marca:"RP",cant:"150 g",frasc:1},
   {cat:"AS",catName:"Ácidos Sólidos",cod:"AS 010",nom:"Ácido glutámico",form:"C₅H₉NO₄",marca:"Mallinckrodt",cant:"450 g",frasc:2},
   {cat:"AS",catName:"Ácidos Sólidos",cod:"AS 011",nom:"Ácido L-glutámico",form:"NH₂CH(COOH)CH₂CH₂COOH",marca:"RP, BDH",cant:"200 g",frasc:2},
@@ -234,11 +233,11 @@ const DATA = [
   {cat:"N",catName:"Aminas y Otros Compuestos con Nitrógeno",cod:"N 011",nom:"Anilina",form:"",marca:"Werke, Backer, Biopack, LBN",cant:"2000 mL",frasc:4},
   {cat:"N",catName:"Aminas y Otros Compuestos con Nitrógeno",cod:"N 014",nom:"Bencidina",form:"",marca:"Btochtn",cant:"25 g",frasc:4},
   {cat:"N",catName:"Aminas y Otros Compuestos con Nitrógeno",cod:"N 015",nom:"Reactivo de Schift",form:"",marca:"Berna",cant:"1000 mL",frasc:1},
-  {cat:"HC",catName:"Hidrocarburos",cod:"HC 001",nom:"Antraceno",form:"C₁₄H₁₀",marca:"Merck",cant:"200 g",frasc:1},
+  {cat:"HC",catName:"Hidrocarburos",cod:"HC 001",nom:"Antraceno",form:"C₁4H₁0",marca:"Merck",cant:"200 g",frasc:1},
   {cat:"HC",catName:"Hidrocarburos",cod:"HC 002",nom:"Benceno",form:"C₆H₆",marca:"Anedra",cant:"2400 mL",frasc:4},
   {cat:"HC",catName:"Hidrocarburos",cod:"HC 003",nom:"Ciclohexano",form:"CH₂(CH₂)₄CH₂",marca:"BDH, Carlo Erba",cant:"1700 mL",frasc:4},
-  {cat:"HC",catName:"Hidrocarburos",cod:"HC 004",nom:"Hexanos",form:"C₆H₁₄",marca:"Dorwil / Cicarelli",cant:"400 mL / 1000 mL/ 200 mL",frasc:3},
-  {cat:"HC",catName:"Hidrocarburos",cod:"HC 005",nom:"Naftaleno",form:"C₁₀H₈",marca:"Mallinckrodt, nn",cant:"700 g",frasc:2},
+  {cat:"HC",catName:"Hidrocarburos",cod:"HC 004",nom:"Hexanos",form:"C₆H₁4",marca:"Dorwil / Cicarelli",cant:"400 mL / 1000 mL/ 200 mL",frasc:3},
+  {cat:"HC",catName:"Hidrocarburos",cod:"HC 005",nom:"Naftaleno",form:"C₁0H₈",marca:"Mallinckrodt, nn",cant:"700 g",frasc:2},
   {cat:"HC",catName:"Hidrocarburos",cod:"HC 007",nom:"Éter de petroleo",form:"",marca:"Anedra",cant:"10 mL",frasc:1},
   {cat:"HC",catName:"Hidrocarburos",cod:"HC 010",nom:"Tolueno",form:"",marca:"nn, Berna",cant:"200 mL",frasc:2},
   {cat:"HC",catName:"Hidrocarburos",cod:"HC 011",nom:"Xileno",form:"",marca:"nn",cant:"100 mL",frasc:1},
@@ -246,48 +245,43 @@ const DATA = [
   {cat:"HC",catName:"Hidrocarburos",cod:"HC 013",nom:"Vaselina",form:"",marca:"nn",cant:"400 mL",frasc:1},
   {cat:"IC",catName:"Indicadores",cod:"IC 001",nom:"Auramina",form:"",marca:"Merck",cant:"50 g",frasc:1},
   {cat:"IC",catName:"Indicadores",cod:"IC 002",nom:"Difenil-carbazida",form:"C₆H₅NHNHCONHNHC₆H₅",marca:"nn",cant:"100 g",frasc:1},
-  {cat:"IC",catName:"Indicadores",cod:"IC 003",nom:"Fenozafranina",form:"C₁₈H₁₅ClN₄",marca:"Fluka",cant:"10 g",frasc:1},
-  {cat:"IC",catName:"Indicadores",cod:"IC 004",nom:"Timol",form:"C₁₀H₁₄O",marca:"Purest",cant:"10 g",frasc:1},
+  {cat:"IC",catName:"Indicadores",cod:"IC 003",nom:"Fenozafranina",form:"C₁8H₁5ClN₄",marca:"Fluka",cant:"10 g",frasc:1},
+  {cat:"IC",catName:"Indicadores",cod:"IC 004",nom:"Timol",form:"C₁0H₁4O",marca:"Purest",cant:"10 g",frasc:1},
   {cat:"IC",catName:"Indicadores",cod:"IC 005",nom:"Azul de Evans",form:"",marca:"Biocientífica",cant:"5 mL",frasc:3},
   {cat:"IC",catName:"Indicadores",cod:"IC 006",nom:"Azul de metileno",form:"",marca:"nn",cant:"40 g",frasc:2},
   {cat:"IC",catName:"Indicadores",cod:"IC 007",nom:"Cristal violeta",form:"",marca:"Mallinckrodt",cant:"50 g",frasc:1},
   {cat:"IC",catName:"Indicadores",cod:"IC 008",nom:"Eosina",form:"",marca:"nn",cant:"10 g",frasc:2},
-  {cat:"IC",catName:"Indicadores",cod:"IC 009",nom:"Giemsa",form:"",marca:"nn",cant:"1000 mL",frasc:1},
   {cat:"IC",catName:"Indicadores",cod:"IC 010",nom:"Negro Sudán",form:"",marca:"Starndart",cant:"25 g",frasc:1},
   {cat:"IC",catName:"Indicadores",cod:"IC 011",nom:"Negro Sudán B",form:"",marca:"Merck",cant:"25 g",frasc:1},
   {cat:"IC",catName:"Indicadores",cod:"IC 012",nom:"Nihidrina",form:"",marca:"Anedra",cant:"50 g",frasc:2},
-  {cat:"IC",catName:"Indicadores",cod:"IC 013",nom:"O- Toluidina",form:"",marca:"RPN",cant:"250 mL",frasc:1},
-  {cat:"IC",catName:"Indicadores",cod:"IC 014",nom:"Sudán III",form:"",marca:"nn",cant:"trazas",frasc:1},
   {cat:"IC",catName:"Indicadores",cod:"IC 015",nom:"Bromo cresol purple",form:"",marca:"Mallinckrodt",cant:"10 g",frasc:1},
   {cat:"IC",catName:"Indicadores",cod:"IC 016",nom:"Naranja g",form:"",marca:"Purest",cant:"10 g",frasc:1},
-  {cat:"IC",catName:"Indicadores",cod:"",nom:"Purpura de bromo crisol",form:"",marca:"BA",cant:"10 g",frasc:2},
   {cat:"IC",catName:"Indicadores",cod:"IC 017",nom:"Thymoltaleina",form:"",marca:"NN, Lowens (x2)",cant:"10 g",frasc:3},
   {cat:"IC",catName:"Indicadores",cod:"IC 018",nom:"Azul alcoli 6B",form:"",marca:"mallinckrodt",cant:"10 g",frasc:2},
-  {cat:"IC",catName:"Indicadores",cod:"IC 019",nom:"Floroglucina",form:"",marca:"CarloErba",cant:"10 g",frasc:2},
+  {cat:"IC",catName:"Indicadores",cod:"IC 019",nom:"Floroglucina ",form:"",marca:"CarloErba",cant:"10 g",frasc:2},
   {cat:"IC",catName:"Indicadores",cod:"IC 020",nom:"Rojo fenol",form:"",marca:"Svenska Finkemikalier",cant:"10 g",frasc:3},
   {cat:"IC",catName:"Indicadores",cod:"IC 021",nom:"negro de eriocromo T",form:"",marca:"Lowens",cant:"10 g",frasc:2},
   {cat:"IC",catName:"Indicadores",cod:"IC 022",nom:"Negro de naftaleno",form:"",marca:"Sintorgan",cant:"25 g",frasc:1},
   {cat:"IC",catName:"Indicadores",cod:"IC 023",nom:"Azul brillante de comassie",form:"",marca:"Anedra",cant:"25 g",frasc:1},
-  {cat:"IC",catName:"Indicadores",cod:"IC 024",nom:"Nigrosina",form:"",marca:"Anedra",cant:"25 g",frasc:1},
-  {cat:"IC",catName:"Indicadores",cod:"IC 025",nom:"Amaranto",form:"",marca:"W. Brank",cant:"25 g",frasc:1},
+  {cat:"IC",catName:"Indicadores",cod:"IC 024",nom:"Nigrosina ",form:"",marca:"Anedra",cant:"25 g",frasc:1},
+  {cat:"IC",catName:"Indicadores",cod:"IC 025",nom:"Amaranto ",form:"",marca:"W. Brank",cant:"25 g",frasc:1},
   {cat:"IC",catName:"Indicadores",cod:"IC 026",nom:"Amarillo de dimetilo",form:"",marca:"May & Baker Lab",cant:"10 g",frasc:1},
   {cat:"IC",catName:"Indicadores",cod:"IC 027",nom:"Bromo fenol azul",form:"",marca:"NN, Bruxeless",cant:"5 g",frasc:2},
   {cat:"IC",catName:"Indicadores",cod:"IC 028",nom:"Cromotropo",form:"",marca:"NN",cant:"10 g",frasc:1},
   {cat:"IC",catName:"Indicadores",cod:"IC 029",nom:"Amarillo ocaso",form:"",marca:"Standard",cant:"10 g",frasc:1},
   {cat:"IC",catName:"Indicadores",cod:"IC 030",nom:"Fenolftaleina",form:"",marca:"Purest",cant:"25 g",frasc:1},
-  {cat:"IC",catName:"Indicadores",cod:"IC 031",nom:"Azul Brillante",form:"",marca:"CRB",cant:"5 g",frasc:1},
-  {cat:"IC",catName:"Indicadores",cod:"IC 032",nom:"Azul de naftol",form:"",marca:"mallinckrodt",cant:"20 g",frasc:1},
+  {cat:"IC",catName:"Indicadores",cod:"IC 031",nom:"Azul Brillante ",form:"",marca:"CRB",cant:"5 g",frasc:1},
+  {cat:"IC",catName:"Indicadores",cod:"IC 032",nom:"Naftol azul negro B",form:"",marca:"mallinckrodt",cant:"20 g",frasc:1},
   {cat:"IC",catName:"Indicadores",cod:"IC 033",nom:"Negro de amido",form:"",marca:"Standard",cant:"25 g",frasc:1},
   {cat:"IC",catName:"Indicadores",cod:"IC 034",nom:"Azul de tornasol",form:"",marca:"NN",cant:"10 g",frasc:1},
-  {cat:"IC",catName:"Indicadores",cod:"IC 035",nom:"Amarillo George",form:"",marca:"Eosin",cant:"10 g",frasc:1},
-  {cat:"IC",catName:"Indicadores",cod:"IC 036",nom:"Azul de anilina",form:"",marca:"Anedra",cant:"50 g",frasc:1},
-  {cat:"IC",catName:"Indicadores",cod:"IC 037",nom:"Rojo crisol",form:"",marca:"Standard",cant:"50 g",frasc:1},
-  {cat:"IC",catName:"Indicadores",cod:"IC 038",nom:"Azul de tornasol",form:"",marca:"NN",cant:"10 g",frasc:1},
-  {cat:"IC",catName:"Indicadores",cod:"IC 039",nom:"Alizorina",form:"",marca:"Berna",cant:"20 g",frasc:1},
-  {cat:"IC",catName:"Indicadores",cod:"IC 040",nom:"Rojo congo",form:"",marca:"NN",cant:"10 g",frasc:1},
+  {cat:"IC",catName:"Indicadores",cod:"IC 036",nom:"Azul de anilina ",form:"",marca:"Anedra",cant:"50 g",frasc:1},
+  {cat:"IC",catName:"Indicadores",cod:"IC 037",nom:"Rojo cresol",form:"",marca:"Standard",cant:"50 g",frasc:1},
+  {cat:"IC",catName:"Indicadores",cod:"IC 039",nom:"Alizorina ",form:"",marca:"Berna ",cant:"20 g",frasc:1},
+  {cat:"IC",catName:"Indicadores",cod:"IC 040",nom:"Rojo congo ",form:"",marca:"NN",cant:"10 g",frasc:1},
+  {cat:"IC",catName:"Indicadores",cod:"IC 041",nom:"Sudan II",form:"",marca:"NN",cant:"10 g",frasc:1},
   {cat:"NU",catName:"Ácidos Nucleicos",cod:"NU 001",nom:"Ácido Ribonucleico de levadura",form:"",marca:"Lowen",cant:"5 g",frasc:1},
   {cat:"NU",catName:"Ácidos Nucleicos",cod:"NU 002",nom:"Adenina",form:"",marca:"Sigma/Fluka",cant:"15 g",frasc:3},
-  {cat:"NU",catName:"Ácidos Nucleicos",cod:"NU 003",nom:"Citosina",form:"",marca:"Sigma",cant:"5 g",frasc:1},
+  {cat:"NU",catName:"Ácidos Nucleicos",cod:"NU 003",nom:"Citosina",form:"",marca:"Sigma ",cant:"5 g",frasc:1},
   {cat:"NU",catName:"Ácidos Nucleicos",cod:"NU 004",nom:"Guanina",form:"",marca:"Lowens",cant:"5 g",frasc:1},
   {cat:"NU",catName:"Ácidos Nucleicos",cod:"NU 005",nom:"Uracilo",form:"",marca:"Merck",cant:"5 g",frasc:1},
   {cat:"CH",catName:"Carbohidratos",cod:"CH 001",nom:"Almidón soluble",form:"",marca:"Droguería Norte",cant:"100 g",frasc:1},
@@ -299,23 +293,22 @@ const DATA = [
   {cat:"CH",catName:"Carbohidratos",cod:"CH 007",nom:"Glucógeno",form:"",marca:"Sigma",cant:"50 g",frasc:1},
   {cat:"CH",catName:"Carbohidratos",cod:"CH 008",nom:"Manosa",form:"",marca:"Mallinckrodt",cant:"50 g",frasc:1},
   {cat:"CH",catName:"Carbohidratos",cod:"CH 009",nom:"Xilosa",form:"",marca:"ICN",cant:"100 g",frasc:1},
-  {cat:"CH",catName:"Carbohidratos",cod:"CH 010",nom:"Dextrosa anhidra",form:"C₆H₁₂O₆",marca:"Biopack",cant:"250 g",frasc:1},
+  {cat:"CH",catName:"Carbohidratos",cod:"CH 010",nom:"Dextrosa anhidra",form:"C₆H₁2O₆",marca:"Biopack",cant:"250 g",frasc:1},
   {cat:"CH",catName:"Carbohidratos",cod:"CH 011",nom:"Starch hidrolizado para electroforesis",form:"",marca:"Fluka",cant:"100 g",frasc:1},
   {cat:"AP",catName:"Aminoácidos y Proteínas",cod:"AP 001",nom:"Histidina clorhidrato monohidratado",form:"",marca:"Anedra",cant:"100 g",frasc:1},
   {cat:"AP",catName:"Aminoácidos y Proteínas",cod:"AP 002",nom:"Clorhidrato de Lisina",form:"",marca:"BA Berna",cant:"50g / 100 g",frasc:2},
   {cat:"AP",catName:"Aminoácidos y Proteínas",cod:"AP 003",nom:"Cisteina",form:"",marca:"Biopack",cant:"50 g",frasc:2},
-  {cat:"AP",catName:"Aminoácidos y Proteínas",cod:"AP 005",nom:"Arginina",form:"",marca:"Anedra",cant:"50 g",frasc:1},
+  {cat:"AP",catName:"Aminoácidos y Proteínas",cod:"AP 005",nom:"Arginina ",form:"",marca:"Anedra",cant:"50 g",frasc:1},
   {cat:"AP",catName:"Aminoácidos y Proteínas",cod:"AP 006",nom:"Monoclorhidrato de L-Ornitina",form:"",marca:"",cant:"50 g",frasc:1},
-  {cat:"AP",catName:"Aminoácidos y Proteínas",cod:"AP 007",nom:"Creatinina",form:"",marca:"",cant:"—",frasc:1},
+  {cat:"AP",catName:"Aminoácidos y Proteínas",cod:"AP 007",nom:"Creatinina",form:"",marca:"",cant:"",frasc:1},
   {cat:"AP",catName:"Aminoácidos y Proteínas",cod:"AP 008",nom:"Albumina de huevo",form:"",marca:"",cant:"100 g",frasc:1},
   {cat:"AP",catName:"Aminoácidos y Proteínas",cod:"AP 009",nom:"Caseina",form:"",marca:"",cant:"100 g",frasc:1},
-  {cat:"AP",catName:"Aminoácidos y Proteínas",cod:"AP 010",nom:"Gelatina",form:"",marca:"",cant:"—",frasc:2},
+  {cat:"AP",catName:"Aminoácidos y Proteínas",cod:"AP 010",nom:"Gelatina",form:"",marca:"",cant:"",frasc:2},
   {cat:"AP",catName:"Aminoácidos y Proteínas",cod:"AP 012",nom:"Tiamina hidroclórica",form:"",marca:"Berna",cant:"100 g",frasc:1},
   {cat:"AP",catName:"Aminoácidos y Proteínas",cod:"AP 013",nom:"Fenilalanina",form:"",marca:"Socram",cant:"100 g",frasc:1},
 ];
 
-const CATEGORIES = [...new Map(DATA.map(d => [d.cat, {code: d.cat, name: d.catName}])).values()]
-  .sort((a, b) => a.name.localeCompare(b.name, "es"));
+const CATEGORIES = [...new Map(DATA.map(d => [d.cat, {code: d.cat, name: d.catName}])).values()];
 
 function normalize(str) {
   return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -347,46 +340,26 @@ export default function App() {
   const [selectedCat, setSelectedCat] = useState("all");
   const [expandedItem, setExpandedItem] = useState(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const searchInputRef = useRef(null);
 
-  useEffect(() => {
-    const dismissKeyboard = () => {
-      if (document.activeElement === searchInputRef.current) {
-        searchInputRef.current?.blur();
-      }
-    };
-    window.addEventListener("scroll", dismissKeyboard, { passive: true });
-    return () => window.removeEventListener("scroll", dismissKeyboard);
-  }, []);
-
-  const searching = search.trim() !== "";
-  const hasQuery = searching;
-
-  const matchesSearch = (d) => {
-    if (!searching) return true;
-    const q = normalize(search.trim());
-    return (
-      normalize(d.nom).includes(q) ||
-      normalize(d.cod).includes(q) ||
-      normalize(d.form).includes(q)
-    );
-  };
+  const hasQuery = search.trim().length > 0;
+  const hasCat = selectedCat !== "all";
+  const showResults = hasQuery || hasCat;
 
   const filtered = useMemo(() => {
-    if (!hasQuery) return [];
+    if (!hasQuery && !hasCat) return [];
     let items = DATA;
-    if (selectedCat !== "all") items = items.filter(d => d.cat === selectedCat);
-    if (searching) items = items.filter(matchesSearch);
-    return [...items].sort((a, b) => a.nom.localeCompare(b.nom, "es"));
-  }, [search, selectedCat, hasQuery, searching]);
-
-  const globalMatches = useMemo(() => {
-    if (!searching || selectedCat === "all") return 0;
-    return DATA.filter(matchesSearch).length;
-  }, [search, selectedCat, searching]);
-
-  const showExpandOffer = searching && selectedCat !== "all" && filtered.length === 0 && globalMatches > 0;
-  const currentCatName = CATEGORIES.find(c => c.code === selectedCat)?.name || "";
+    if (hasCat) items = items.filter(d => d.cat === selectedCat);
+    if (hasQuery) {
+      const q = normalize(search.trim());
+      items = items.filter(d =>
+        normalize(d.nom).includes(q) ||
+        normalize(d.cod).includes(q) ||
+        normalize(d.form).includes(q) ||
+        normalize(d.marca).includes(q)
+      );
+    }
+    return items;
+  }, [search, selectedCat, hasQuery, hasCat]);
 
   const currentCatLabel = selectedCat === "all"
     ? "Todas las categorías"
@@ -417,20 +390,10 @@ export default function App() {
           </h1>
 
           {/* Search */}
-          <form
-            onSubmit={e => { e.preventDefault(); searchInputRef.current?.blur(); }}
-            style={{ position: "relative", marginBottom: 10 }}
-          >
+          <div style={{ position: "relative", marginBottom: 10 }}>
             <input
-              ref={searchInputRef}
-              type="search"
-              inputMode="search"
-              enterKeyHint="search"
-              autoComplete="off"
-              autoCorrect="off"
-              autoCapitalize="off"
-              spellCheck={false}
-              placeholder="Buscar por nombre, código o fórmula..."
+              type="text"
+              placeholder="Buscar por nombre, código, fórmula o marca..."
               value={search}
               onChange={e => setSearch(e.target.value)}
               style={{
@@ -438,7 +401,6 @@ export default function App() {
                 border: "none", fontSize: 15, background: "rgba(255,255,255,0.95)",
                 color: "#1a2e2a", outline: "none", boxSizing: "border-box",
                 boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-                WebkitAppearance: "none", appearance: "none",
               }}
             />
             <span style={{
@@ -446,18 +408,14 @@ export default function App() {
               fontSize: 18, opacity: 0.4, pointerEvents: "none",
             }}>🔍</span>
             {search && (
-              <button
-                type="button"
-                onClick={() => { setSearch(""); searchInputRef.current?.blur(); }}
-                style={{
-                  position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)",
-                  background: "#ddd", border: "none", borderRadius: "50%",
-                  width: 22, height: 22, cursor: "pointer", fontSize: 12, color: "#666",
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                }}
-              >✕</button>
+              <button onClick={() => setSearch("")} style={{
+                position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)",
+                background: "#ddd", border: "none", borderRadius: "50%",
+                width: 22, height: 22, cursor: "pointer", fontSize: 12, color: "#666",
+                display: "flex", alignItems: "center", justifyContent: "center",
+              }}>✕</button>
             )}
-          </form>
+          </div>
 
           {/* Dropdown categoría */}
           <div style={{ position: "relative" }}>
@@ -526,11 +484,28 @@ export default function App() {
               </>
             )}
           </div>
+
+          {/* Volver al buscador */}
+          {selectedCat !== "all" && (
+            <button
+              onClick={() => { setSelectedCat("all"); setExpandedItem(null); }}
+              style={{
+                marginTop: 8, padding: "7px 12px", borderRadius: 8,
+                border: "1px solid rgba(255,255,255,0.35)",
+                background: "rgba(255,255,255,0.1)", color: "white",
+                fontSize: 13, fontWeight: 500, cursor: "pointer",
+                display: "inline-flex", alignItems: "center", gap: 6,
+              }}
+            >
+              <span style={{ fontSize: 14 }}>←</span> Volver al buscador
+            </button>
+          )}
         </div>
       </div>
 
       <div style={{ maxWidth: 600, margin: "0 auto", padding: "0 12px" }}>
-        {hasQuery && (
+        {/* Results count */}
+        {showResults && (
           <div style={{
             padding: "12px 4px 8px", fontSize: 13, color: "#5a7a70", fontWeight: 500,
           }}>
@@ -540,40 +515,22 @@ export default function App() {
 
         {/* Results */}
         <div style={{ display: "flex", flexDirection: "column", gap: 6, paddingBottom: 80 }}>
-          {!hasQuery && (
-            <div style={{ textAlign: "center", padding: "48px 20px", color: "#8aaa9e" }}>
-              <div style={{ fontSize: 40, marginBottom: 10 }}>🧪</div>
-              <div style={{ fontSize: 15, fontWeight: 500 }}>Escribí para buscar</div>
-              <div style={{ fontSize: 13, marginTop: 4 }}>(opcional) elegí una categoría para acotar</div>
+          {!showResults && (
+            <div style={{ textAlign: "center", padding: "56px 20px", color: "#8aaa9e" }}>
+              <div style={{ fontSize: 44, marginBottom: 12 }}>🧪</div>
+              <div style={{ fontSize: 16, fontWeight: 600, color: "#5a7a70" }}>
+                Buscá un reactivo o elegí una categoría
+              </div>
+              <div style={{ fontSize: 13, marginTop: 6 }}>
+                Escribí en el buscador o seleccioná una categoría para ver los reactivos.
+              </div>
             </div>
           )}
-          {hasQuery && filtered.length === 0 && !showExpandOffer && (
+          {showResults && filtered.length === 0 && (
             <div style={{ textAlign: "center", padding: "48px 20px", color: "#8aaa9e" }}>
               <div style={{ fontSize: 40, marginBottom: 10 }}>🔬</div>
               <div style={{ fontSize: 15, fontWeight: 500 }}>No se encontraron reactivos</div>
               <div style={{ fontSize: 13, marginTop: 4 }}>Probá con otro término de búsqueda</div>
-            </div>
-          )}
-          {showExpandOffer && (
-            <div style={{ textAlign: "center", padding: "40px 20px 20px", color: "#8aaa9e" }}>
-              <div style={{ fontSize: 40, marginBottom: 10 }}>🔬</div>
-              <div style={{ fontSize: 15, fontWeight: 500, color: "#5a7a70" }}>
-                No se encontró en {currentCatName}
-              </div>
-              <div style={{ fontSize: 13, marginTop: 4 }}>
-                Pero hay {globalMatches} resultado{globalMatches !== 1 ? "s" : ""} en otras categorías
-              </div>
-              <button
-                onClick={() => setSelectedCat("all")}
-                style={{
-                  marginTop: 16, padding: "10px 18px", borderRadius: 10,
-                  border: "none", background: "#2d6b57", color: "white",
-                  fontSize: 14, fontWeight: 600, cursor: "pointer",
-                  boxShadow: "0 2px 6px rgba(45,107,87,0.3)",
-                }}
-              >
-                Buscar en todas las categorías
-              </button>
             </div>
           )}
           {filtered.map((d, i) => {
